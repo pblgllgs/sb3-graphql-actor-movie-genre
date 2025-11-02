@@ -1,0 +1,43 @@
+type Movie {
+  id: ID!
+  title: String!
+  year: Int!
+  director: String!
+}
+
+type Actor {
+  id: ID!
+  name: String!
+}
+
+type Query {
+  movieById(id: ID!): Movie
+  actorById(id: ID!): Actor
+  findAllActors:[Actor]
+}
+
+type Mutation {
+  addMovie(
+    title: String!
+    year: Int!
+    director: String!
+  ): Movie
+  addActor(
+    name: String!
+  ): Actor
+  deleteActorFromMovie(
+    idActor:ID!
+    idMovie:ID!
+  ): DeleteResponseMovieActor
+  deleteActor(id: ID!): DeleteResponse
+}
+
+type DeleteResponse {
+  status: Boolean
+  message: String
+}
+
+type DeleteResponseMovieActor {
+  status: Boolean
+  message: String
+}
